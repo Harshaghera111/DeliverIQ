@@ -6,7 +6,7 @@
 [![Database](https://img.shields.io/badge/Database-Neon%20PostgreSQL-00E599?style=for-the-badge&logo=postgresql&logoColor=white)](https://neon.tech)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
-> **Final-Year Academic Capstone Project**<br/>
+> **Academic Capstone Project**<br/>
 > *A decoupled, production-grade web application combining machine learning regression, serverless cloud databases, and modern reactive frontends to solve dynamic estimated time of arrival (ETA) challenges in on-demand food delivery logistics.*
 
 ---
@@ -463,6 +463,6 @@ For common defense questions regarding dataset cleaning, multicollinearity, cros
 ## 14. License & Authorship
 
 - **Project Name:** DeliverIQ
-- **Author:** Arpit Aghetiya
+- **Author:** Arpita Ghetiya
 - **Repository:** [https://github.com/arpitaghetiya/DeliverIQ](https://github.com/arpitaghetiya/DeliverIQ)
 - **License:** Open-source under the [MIT License](https://opensource.org/licenses/MIT).
