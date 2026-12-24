@@ -1,0 +1,146 @@
+{
+  "integrity": {
+    "total_configs": 35,
+    "total_raw_rows": 1050,
+    "unique_hashes_per_batch": {
+      "1": 1,
+      "32": 1,
+      "128": 1,
+      "512": 1,
+      "1024": 1,
+      "4096": 1,
+      "8192": 1
+    },
+    "max_median_discrepancy_ms": 5.000000000143778e-07,
+    "max_abs_err_vs_cpu_overall": 3.552714e-14
+  },
+  "crossovers": {
+    "CPU Scaling (E2E): cpu_n1 vs cpu_nall": {
+      "median_crossover": [
+        {
+          "batch_low": 1024,
+          "batch_high": 4096,
+          "interp_batch": 2507.0040531772856
+        }
+      ],
+      "p95_crossover": [
+        {
+          "batch_low": 1024,
+          "batch_high": 4096,
+          "interp_batch": 2676.330913659621
+        }
+      ]
+    },
+    "CPU Scaling (Predict-Only): cpu_n1 vs cpu_nall": {
+      "median_crossover": [
+        {
+          "batch_low": 1024,
+          "batch_high": 4096,
+          "interp_batch": 2208.1256911144665
+        }
+      ],
+      "p95_crossover": [
+        {
+          "batch_low": 1024,
+          "batch_high": 4096,
+          "interp_batch": 1988.5198530540324
+        }
+      ]
+    },
+    "E2E: cpu_n1 vs gpu_full_e2e": {
+      "median_crossover": [],
+      "p95_crossover": [
+        {
+          "batch_low": 1,
+          "batch_high": 32,
+          "interp_batch": 5.293767437580153
+        }
+      ]
+    },
+    "E2E: cpu_nall vs gpu_full_e2e": {
+      "median_crossover": [],
+      "p95_crossover": []
+    },
+    "Host->Host: cpu_n1 vs gpu_transfer_predict": {
+      "median_crossover": [],
+      "p95_crossover": []
+    },
+    "Host->Host: cpu_nall vs gpu_transfer_predict": {
+      "median_crossover": [],
+      "p95_crossover": []
+    },
+    "Predict-Only: cpu_n1 vs gpu_compute": {
+      "median_crossover": [],
+      "p95_crossover": []
+    },
+    "Predict-Only: cpu_nall vs gpu_compute": {
+      "median_crossover": [],
+      "p95_crossover": []
+    }
+  },
+  "gpu_full_e2e_spikes": [
+    {
+      "batch_size": 1,
+      "iter": 27,
+      "latency_ms": 166.663265,
+      "preprocess_ms": 6.631934,
+      "h2d_ms": 0.413417,
+      "predict_ms": 0.611855,
+      "d2h_ms": 0.190523
+    },
+    {
+      "batch_size": 32,
+      "iter": 27,
+      "latency_ms": 132.555377,
+      "preprocess_ms": 5.242216,
+      "h2d_ms": 0.152052,
+      "predict_ms": 0.230407,
+      "d2h_ms": 0.095928
+    },
+    {
+      "batch_size": 128,
+      "iter": 21,
+      "latency_ms": 69.168115,
+      "preprocess_ms": 6.611778,
+      "h2d_ms": 0.191997,
+      "predict_ms": 0.281782,
+      "d2h_ms": 0.087433
+    },
+    {
+      "batch_size": 512,
+      "iter": 21,
+      "latency_ms": 84.739251,
+      "preprocess_ms": 6.372853,
+      "h2d_ms": 0.085398,
+      "predict_ms": 0.200242,
+      "d2h_ms": 0.058358
+    },
+    {
+      "batch_size": 1024,
+      "iter": 21,
+      "latency_ms": 79.073798,
+      "preprocess_ms": 8.945627,
+      "h2d_ms": 0.103142,
+      "predict_ms": 0.212013,
+      "d2h_ms": 0.067555
+    },
+    {
+      "batch_size": 4096,
+      "iter": 21,
+      "latency_ms": 76.631094,
+      "preprocess_ms": 10.030781,
+      "h2d_ms": 0.211983,
+      "predict_ms": 0.435729,
+      "d2h_ms": 0.09183
+    },
+    {
+      "batch_size": 8192,
+      "iter": 21,
+      "latency_ms": 88.227991,
+      "preprocess_ms": 13.660805,
+      "h2d_ms": 0.245586,
+      "predict_ms": 0.655536,
+      "d2h_ms": 0.154356
+    }
+  ]
+}
