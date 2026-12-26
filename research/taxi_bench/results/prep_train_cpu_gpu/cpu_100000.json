@@ -1,0 +1,1 @@
+{"backend": "cpu", "n_rows": 100000, "n_features_out": 21, "status": "ok", "preprocess_ms": 412.596, "train_ms": 3708.302, "total_ms": 4120.898, "error": ""}

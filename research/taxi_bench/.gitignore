@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+data/raw/*.parquet
+data/cleaned/*.parquet
+models/*.joblib

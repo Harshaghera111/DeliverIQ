@@ -1,0 +1,1 @@
+{"backend": "gpu", "n_rows": 100000, "n_features_out": 21, "status": "ok", "preprocess_ms": 8904.75, "train_ms": 11442.68, "total_ms": 20347.43, "error": ""}

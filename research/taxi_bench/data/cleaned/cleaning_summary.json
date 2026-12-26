@@ -1,0 +1,48 @@
+{
+  "raw_files": {
+    "yellow_tripdata_2024-01.parquet": 2964624,
+    "yellow_tripdata_2024-02.parquet": 3007526
+  },
+  "raw_rows": 5972150,
+  "clean_rows": 5776213,
+  "rows_removed": 195937,
+  "num_features": [
+    "trip_distance",
+    "passenger_count",
+    "PULocationID",
+    "DOLocationID",
+    "pickup_hour",
+    "day_of_week",
+    "is_weekend"
+  ],
+  "cat_features": [
+    "VendorID",
+    "RatecodeID",
+    "store_and_fwd_flag",
+    "payment_type"
+  ],
+  "features": [
+    "trip_distance",
+    "passenger_count",
+    "PULocationID",
+    "DOLocationID",
+    "pickup_hour",
+    "day_of_week",
+    "is_weekend",
+    "VendorID",
+    "RatecodeID",
+    "store_and_fwd_flag",
+    "payment_type"
+  ],
+  "target": "trip_duration_min",
+  "filters": {
+    "pickup_window": [
+      "2024-01-01",
+      "2024-03-01"
+    ],
+    "trip_distance": "> 0 and <= 200 miles",
+    "trip_duration_min": "> 0 and <= 360 minutes",
+    "passenger_count": "NaN or in [1, 9]"
+  },
+  "output_path": "/home/harshagheralinux/deliveriq-workspace/DeliverIQ/research/taxi_bench/data/cleaned/yellow_taxi_2024_01_02_cleaned.parquet"
+}

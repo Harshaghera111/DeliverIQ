@@ -1,0 +1,100 @@
+[
+  {
+    "mode": "gpu_full_e2e",
+    "size": 100000,
+    "status": "ok",
+    "latency_ms": 397.828949,
+    "cuda_mem_used_mib": 1231.75
+  },
+  {
+    "mode": "gpu_full_e2e",
+    "size": 250000,
+    "status": "ok",
+    "latency_ms": 596.759409,
+    "cuda_mem_used_mib": 1271.75
+  },
+  {
+    "mode": "gpu_full_e2e",
+    "size": 500000,
+    "status": "ok",
+    "latency_ms": 959.921161,
+    "cuda_mem_used_mib": 1341.75
+  },
+  {
+    "mode": "gpu_full_e2e",
+    "size": 1000000,
+    "status": "ok",
+    "latency_ms": 1516.202889,
+    "cuda_mem_used_mib": 1483.75
+  },
+  {
+    "mode": "gpu_full_e2e",
+    "size": 2000000,
+    "status": "ok",
+    "latency_ms": 4118.381984,
+    "cuda_mem_used_mib": 1767.75
+  },
+  {
+    "mode": "gpu_full_e2e",
+    "size": 4000000,
+    "status": "ok",
+    "latency_ms": 16363.418802,
+    "cuda_mem_used_mib": 2333.75
+  },
+  {
+    "mode": "gpu_full_e2e",
+    "size": 5776213,
+    "status": "ok",
+    "latency_ms": 17717.594729,
+    "cuda_mem_used_mib": 2833.75
+  },
+  {
+    "mode": "cpu_nall",
+    "size": 100000,
+    "status": "ok",
+    "latency_ms": 481.652501,
+    "cuda_mem_used_mib": null
+  },
+  {
+    "mode": "cpu_nall",
+    "size": 250000,
+    "status": "ok",
+    "latency_ms": 1198.705958,
+    "cuda_mem_used_mib": null
+  },
+  {
+    "mode": "cpu_nall",
+    "size": 500000,
+    "status": "ok",
+    "latency_ms": 2317.660921,
+    "cuda_mem_used_mib": null
+  },
+  {
+    "mode": "cpu_nall",
+    "size": 1000000,
+    "status": "ok",
+    "latency_ms": 4508.820569,
+    "cuda_mem_used_mib": null
+  },
+  {
+    "mode": "cpu_nall",
+    "size": 2000000,
+    "status": "ok",
+    "latency_ms": 8122.32929,
+    "cuda_mem_used_mib": null
+  },
+  {
+    "mode": "cpu_nall",
+    "size": 4000000,
+    "status": "ok",
+    "latency_ms": 16477.899597,
+    "cuda_mem_used_mib": null
+  },
+  {
+    "mode": "cpu_nall",
+    "size": 5776213,
+    "status": "ok",
+    "latency_ms": 27395.313667,
+    "cuda_mem_used_mib": null
+  }
+]
