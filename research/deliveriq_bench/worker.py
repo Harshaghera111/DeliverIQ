@@ -22,7 +22,19 @@ import pandas as pd
 import scipy.sparse as sp
 
 
-DEFAULT_DELIVERIQ_DIR = Path(__file__).resolve().parent.parent / "DeliverIQ"
+def resolve_default_deliveriq_dir(bench_dir: Path | None = None) -> Path:
+    """Resolve the DeliverIQ repository root from the benchmark directory."""
+    root = (bench_dir or Path(__file__).resolve().parent).resolve()
+    repo_root = root.parent.parent
+    if (repo_root / "models" / "best_model.joblib").exists():
+        return repo_root
+    sibling_root = root.parent / "DeliverIQ"
+    if (sibling_root / "models" / "best_model.joblib").exists():
+        return sibling_root
+    return repo_root
+
+
+DEFAULT_DELIVERIQ_DIR = resolve_default_deliveriq_dir()
 
 MODE_SPECS: dict[str, dict[str, Any]] = {
     "cpu_n1": {
@@ -277,6 +289,7 @@ def run_worker(args: argparse.Namespace) -> dict[str, Any]:
         "pid": os.getpid(),
         "python_version": platform.python_version(),
         "preprocess_ms": preprocess_ms,
+        "cpu_predict_ms": [],
         "h2d_ms": [],
         "predict_ms": [],
         "d2h_ms": [],
@@ -305,20 +318,27 @@ def run_worker(args: argparse.Namespace) -> dict[str, Any]:
             t1 = time.perf_counter_ns()
             predict_ms.append((t1 - t0) / 1e6)
 
-        # Clean unsplit CPU full end-to-end loop (raw DataFrame -> prep+float32 -> predict)
+        # Same-iteration CPU full end-to-end loop: raw DataFrame -> prep+float32 -> predict
         for _ in range(args.warmup):
             _ = rf.predict(_preprocess_to_float32(prep, batch_df))
 
+        e2e_preprocess_ms: list[float] = []
+        e2e_cpu_predict_ms: list[float] = []
         full_e2e_ms: list[float] = []
         for _ in range(args.repeats):
             t0 = time.perf_counter_ns()
             x_iter = _preprocess_to_float32(prep, batch_df)
-            _ = rf.predict(x_iter)
             t1 = time.perf_counter_ns()
-            full_e2e_ms.append((t1 - t0) / 1e6)
+            _ = rf.predict(x_iter)
+            t2 = time.perf_counter_ns()
+            e2e_preprocess_ms.append((t1 - t0) / 1e6)
+            e2e_cpu_predict_ms.append((t2 - t1) / 1e6)
+            full_e2e_ms.append((t2 - t0) / 1e6)
 
         result["latency_ms"] = predict_ms
         result["predict_ms"] = list(predict_ms)
+        result["preprocess_ms"] = e2e_preprocess_ms
+        result["cpu_predict_ms"] = e2e_cpu_predict_ms
         result["full_e2e_ms"] = full_e2e_ms
         result["max_abs_err_vs_cpu"] = float(np.max(np.abs(last_pred - cpu_ref)))
         result["pred_mean"] = float(np.mean(last_pred))
@@ -393,25 +413,38 @@ def run_worker(args: argparse.Namespace) -> dict[str, Any]:
                 _ = out_w.get().ravel()
             cp.cuda.runtime.deviceSynchronize()
 
-            # Clean unsplit full end-to-end loop: raw DataFrame -> CPU prep+float32 -> H2D -> predict -> D2H
+            # Same-iteration stage-synced full E2E loop:
+            # raw DataFrame -> CPU prep+float32 -> H2D -> GPU predict -> D2H
+            e2e_preprocess_ms: list[float] = []
+            h2d_ms: list[float] = []
+            predict_ms: list[float] = []
+            d2h_ms: list[float] = []
             full_ms: list[float] = []
             last_pred = np.empty((0,), dtype=np.float64)
             for _ in range(args.repeats):
                 cp.cuda.runtime.deviceSynchronize()
                 t0 = time.perf_counter_ns()
                 x_iter = _preprocess_to_float32(prep, batch_df)
+                t1 = time.perf_counter_ns()
                 X_gpu = cp.asarray(x_iter)
+                cp.cuda.runtime.deviceSynchronize()
+                t2 = time.perf_counter_ns()
                 gpu_out = gpu_model.predict(X_gpu)
+                cp.cuda.runtime.deviceSynchronize()
+                t3 = time.perf_counter_ns()
                 last_pred = np.asarray(gpu_out.get().ravel(), dtype=np.float64)
                 cp.cuda.runtime.deviceSynchronize()
-                t1 = time.perf_counter_ns()
-                full_ms.append((t1 - t0) / 1e6)
+                t4 = time.perf_counter_ns()
 
-            h2d_ms, predict_ms, d2h_ms = _time_gpu_stage_breakdown(
-                cp, gpu_model, X_f32, args.warmup, args.repeats
-            )
+                e2e_preprocess_ms.append((t1 - t0) / 1e6)
+                h2d_ms.append((t2 - t1) / 1e6)
+                predict_ms.append((t3 - t2) / 1e6)
+                d2h_ms.append((t4 - t3) / 1e6)
+                full_ms.append((t4 - t0) / 1e6)
+
             result["latency_ms"] = full_ms
             result["full_e2e_ms"] = list(full_ms)
+            result["preprocess_ms"] = e2e_preprocess_ms
             result["h2d_ms"] = h2d_ms
             result["predict_ms"] = predict_ms
             result["d2h_ms"] = d2h_ms
@@ -427,6 +460,7 @@ def run_worker(args: argparse.Namespace) -> dict[str, Any]:
     result["summary"] = {
         "latency": _stats(result["latency_ms"], args.batch_size),
         "preprocess": _stats(result["preprocess_ms"], args.batch_size),
+        "cpu_predict": _stats(result["cpu_predict_ms"], args.batch_size),
         "h2d": _stats(result["h2d_ms"]),
         "predict": _stats(result["predict_ms"]),
         "d2h": _stats(result["d2h_ms"]),
