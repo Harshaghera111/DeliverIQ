@@ -1,0 +1,20 @@
+{
+  "suite_label": "20261225T125713Z_phase2",
+  "n_sessions": 5,
+  "session_ids": [
+    "session_01",
+    "session_02",
+    "session_03",
+    "session_04",
+    "session_05"
+  ],
+  "run_ids": [
+    "20261225T125713Z_phase2_session_01_seed42",
+    "20261225T125713Z_phase2_session_02_seed1042",
+    "20261225T125713Z_phase2_session_03_seed2042",
+    "20261225T125713Z_phase2_session_04_seed3042",
+    "20261225T125713Z_phase2_session_05_seed4042"
+  ],
+  "n_bootstrap": 2000,
+  "bootstrap_seed": 42
+}
