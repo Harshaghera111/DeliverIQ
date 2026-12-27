@@ -1,0 +1,407 @@
+{
+  "run_id": "v3_taxi_phase2_session_02_seed1042",
+  "session_id": "session_02",
+  "command": [
+    "/home/harshagheralinux/deliveriq-workspace/DeliverIQ/research/taxi_bench/run_taxi_sessions.py",
+    "--sessions",
+    "5",
+    "--suite-id",
+    "v3_taxi_phase2",
+    "--batch-sizes",
+    "1",
+    "2",
+    "4",
+    "8",
+    "16",
+    "32",
+    "128",
+    "512",
+    "1024",
+    "4096",
+    "8192",
+    "--warmup",
+    "5",
+    "--repeats",
+    "100",
+    "--base-seed",
+    "42",
+    "--output-root",
+    "/home/harshagheralinux/deliveriq-workspace/DeliverIQ/research/taxi_bench/results/v3/taxi_inference",
+    "--resume"
+  ],
+  "config": {
+    "modes": [
+      "cpu_n1",
+      "cpu_nall",
+      "gpu_compute",
+      "gpu_transfer_predict",
+      "gpu_full_e2e"
+    ],
+    "batch_sizes": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      128,
+      512,
+      1024,
+      4096,
+      8192
+    ],
+    "warmup": 5,
+    "repeats": 100,
+    "seed": 1042,
+    "order_seed": 1542,
+    "session_id": "session_02",
+    "deliveriq_dir": "/home/harshagheralinux/deliveriq-workspace/DeliverIQ",
+    "tag": "taxi_phase2"
+  },
+  "execution_order": [
+    {
+      "order_index": 0,
+      "batch_size": 32,
+      "mode": "cpu_nall"
+    },
+    {
+      "order_index": 1,
+      "batch_size": 8192,
+      "mode": "gpu_full_e2e"
+    },
+    {
+      "order_index": 2,
+      "batch_size": 4096,
+      "mode": "gpu_transfer_predict"
+    },
+    {
+      "order_index": 3,
+      "batch_size": 2,
+      "mode": "gpu_compute"
+    },
+    {
+      "order_index": 4,
+      "batch_size": 8,
+      "mode": "cpu_n1"
+    },
+    {
+      "order_index": 5,
+      "batch_size": 128,
+      "mode": "gpu_transfer_predict"
+    },
+    {
+      "order_index": 6,
+      "batch_size": 4,
+      "mode": "gpu_full_e2e"
+    },
+    {
+      "order_index": 7,
+      "batch_size": 32,
+      "mode": "gpu_full_e2e"
+    },
+    {
+      "order_index": 8,
+      "batch_size": 1024,
+      "mode": "gpu_full_e2e"
+    },
+    {
+      "order_index": 9,
+      "batch_size": 32,
+      "mode": "gpu_transfer_predict"
+    },
+    {
+      "order_index": 10,
+      "batch_size": 1,
+      "mode": "gpu_full_e2e"
+    },
+    {
+      "order_index": 11,
+      "batch_size": 1,
+      "mode": "gpu_compute"
+    },
+    {
+      "order_index": 12,
+      "batch_size": 8,
+      "mode": "gpu_transfer_predict"
+    },
+    {
+      "order_index": 13,
+      "batch_size": 128,
+      "mode": "gpu_compute"
+    },
+    {
+      "order_index": 14,
+      "batch_size": 8,
+      "mode": "gpu_compute"
+    },
+    {
+      "order_index": 15,
+      "batch_size": 1,
+      "mode": "cpu_n1"
+    },
+    {
+      "order_index": 16,
+      "batch_size": 32,
+      "mode": "gpu_compute"
+    },
+    {
+      "order_index": 17,
+      "batch_size": 8192,
+      "mode": "cpu_n1"
+    },
+    {
+      "order_index": 18,
+      "batch_size": 128,
+      "mode": "cpu_nall"
+    },
+    {
+      "order_index": 19,
+      "batch_size": 4096,
+      "mode": "gpu_full_e2e"
+    },
+    {
+      "order_index": 20,
+      "batch_size": 512,
+      "mode": "gpu_compute"
+    },
+    {
+      "order_index": 21,
+      "batch_size": 16,
+      "mode": "gpu_full_e2e"
+    },
+    {
+      "order_index": 22,
+      "batch_size": 2,
+      "mode": "gpu_transfer_predict"
+    },
+    {
+      "order_index": 23,
+      "batch_size": 512,
+      "mode": "gpu_full_e2e"
+    },
+    {
+      "order_index": 24,
+      "batch_size": 8,
+      "mode": "cpu_nall"
+    },
+    {
+      "order_index": 25,
+      "batch_size": 512,
+      "mode": "gpu_transfer_predict"
+    },
+    {
+      "order_index": 26,
+      "batch_size": 1024,
+      "mode": "cpu_n1"
+    },
+    {
+      "order_index": 27,
+      "batch_size": 1024,
+      "mode": "gpu_transfer_predict"
+    },
+    {
+      "order_index": 28,
+      "batch_size": 512,
+      "mode": "cpu_nall"
+    },
+    {
+      "order_index": 29,
+      "batch_size": 8192,
+      "mode": "gpu_transfer_predict"
+    },
+    {
+      "order_index": 30,
+      "batch_size": 32,
+      "mode": "cpu_n1"
+    },
+    {
+      "order_index": 31,
+      "batch_size": 4,
+      "mode": "gpu_transfer_predict"
+    },
+    {
+      "order_index": 32,
+      "batch_size": 16,
+      "mode": "cpu_nall"
+    },
+    {
+      "order_index": 33,
+      "batch_size": 128,
+      "mode": "gpu_full_e2e"
+    },
+    {
+      "order_index": 34,
+      "batch_size": 16,
+      "mode": "cpu_n1"
+    },
+    {
+      "order_index": 35,
+      "batch_size": 8192,
+      "mode": "cpu_nall"
+    },
+    {
+      "order_index": 36,
+      "batch_size": 1,
+      "mode": "cpu_nall"
+    },
+    {
+      "order_index": 37,
+      "batch_size": 4096,
+      "mode": "cpu_nall"
+    },
+    {
+      "order_index": 38,
+      "batch_size": 1,
+      "mode": "gpu_transfer_predict"
+    },
+    {
+      "order_index": 39,
+      "batch_size": 512,
+      "mode": "cpu_n1"
+    },
+    {
+      "order_index": 40,
+      "batch_size": 4,
+      "mode": "cpu_n1"
+    },
+    {
+      "order_index": 41,
+      "batch_size": 2,
+      "mode": "cpu_n1"
+    },
+    {
+      "order_index": 42,
+      "batch_size": 8,
+      "mode": "gpu_full_e2e"
+    },
+    {
+      "order_index": 43,
+      "batch_size": 128,
+      "mode": "cpu_n1"
+    },
+    {
+      "order_index": 44,
+      "batch_size": 4,
+      "mode": "cpu_nall"
+    },
+    {
+      "order_index": 45,
+      "batch_size": 2,
+      "mode": "cpu_nall"
+    },
+    {
+      "order_index": 46,
+      "batch_size": 2,
+      "mode": "gpu_full_e2e"
+    },
+    {
+      "order_index": 47,
+      "batch_size": 8192,
+      "mode": "gpu_compute"
+    },
+    {
+      "order_index": 48,
+      "batch_size": 16,
+      "mode": "gpu_compute"
+    },
+    {
+      "order_index": 49,
+      "batch_size": 1024,
+      "mode": "gpu_compute"
+    },
+    {
+      "order_index": 50,
+      "batch_size": 4,
+      "mode": "gpu_compute"
+    },
+    {
+      "order_index": 51,
+      "batch_size": 1024,
+      "mode": "cpu_nall"
+    },
+    {
+      "order_index": 52,
+      "batch_size": 4096,
+      "mode": "gpu_compute"
+    },
+    {
+      "order_index": 53,
+      "batch_size": 4096,
+      "mode": "cpu_n1"
+    },
+    {
+      "order_index": 54,
+      "batch_size": 16,
+      "mode": "gpu_transfer_predict"
+    }
+  ],
+  "failures": [],
+  "mode_definitions": {
+    "cpu_n1": {
+      "primary_metric": "cpu_predict_only_ms",
+      "includes_cpu_preprocess": false,
+      "includes_transfer": false,
+      "cpu_n_jobs": 1,
+      "timing_boundary": "Host X_f32 -> sklearn rf.predict(X_f32, n_jobs=1)"
+    },
+    "cpu_nall": {
+      "primary_metric": "cpu_predict_only_ms",
+      "includes_cpu_preprocess": false,
+      "includes_transfer": false,
+      "cpu_n_jobs": -1,
+      "timing_boundary": "Host X_f32 -> sklearn rf.predict(X_f32, n_jobs=-1)"
+    },
+    "gpu_compute": {
+      "primary_metric": "gpu_compute_only_ms",
+      "includes_cpu_preprocess": false,
+      "includes_transfer": false,
+      "cpu_n_jobs": null,
+      "timing_boundary": "sync -> VRAM X_gpu -> nvforest.predict(X_gpu) -> sync"
+    },
+    "gpu_transfer_predict": {
+      "primary_metric": "gpu_transfer_predict_ms",
+      "includes_cpu_preprocess": false,
+      "includes_transfer": true,
+      "cpu_n_jobs": null,
+      "timing_boundary": "sync -> Host X_f32 -> H2D cp.asarray -> nvforest.predict -> D2H .get().ravel() -> sync"
+    },
+    "gpu_full_e2e": {
+      "primary_metric": "gpu_full_e2e_ms",
+      "includes_cpu_preprocess": true,
+      "includes_transfer": true,
+      "cpu_n_jobs": null,
+      "timing_boundary": "sync -> Raw DataFrame -> CPU prep+float32 -> H2D cp.asarray -> nvforest.predict -> D2H .get().ravel() -> sync"
+    }
+  },
+  "environment": {
+    "timestamp_utc": "2026-12-27T05:44:42.021734+00:00",
+    "os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "wsl2": true,
+    "cpu_model": "AMD Ryzen 7 250 w/ Radeon 780M Graphics",
+    "cpu_logical_cores": 16,
+    "ram_total_gib": 7.41,
+    "python_executable": "/home/harshagheralinux/deliveriq-workspace/DeliverIQ/.venv-taxi/bin/python",
+    "python_version": "3.12.16",
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "compute_cap": "12.0",
+      "driver_version": "621.14",
+      "memory_total_mib": 8151
+    },
+    "packages": {
+      "numpy": "2.4.6",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.10.0",
+      "joblib": "1.6.0",
+      "pyarrow": "27.0.0",
+      "nvforest-cu13": "26.12.0",
+      "treelite": "4.8.1",
+      "cupy-cuda13x": "14.3.0",
+      "cudf-cu13": "26.12.0",
+      "cuml-cu13": "26.12.0",
+      "pynvml": null
+    },
+    "deliveriq_git_commit": "776eb50"
+  }
+}
