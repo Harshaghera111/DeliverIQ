@@ -25,19 +25,43 @@ Independent benchmark harness targeting the existing DeliverIQ Random Forest mod
 - **Preprocessed host input → host output:** `cpu_n1` / `cpu_nall` (`latency_ms`) vs `gpu_transfer_predict` (`latency_ms`).
 - **Raw DataFrame → host output:** `cpu_n1` / `cpu_nall` (`full_e2e_ms`) vs `gpu_full_e2e` (`latency_ms` / `full_e2e_ms`).
 
-*Note:* In `gpu_transfer_predict` and `gpu_full_e2e`, `h2d_ms`, `predict_ms`, and `d2h_ms` come from a separate stage-synced breakdown loop on the exact same batch; their sum can slightly exceed the unsplit `transfer_predict_ms` at small batch sizes due to intermediate sync overhead. H2D/D2H timings include per-call CuPy array allocation + copy.
+*Note on stage timings & timer overhead:*
+- In `gpu_full_e2e` (and `cpu_n1` / `cpu_nall` E2E), `preprocess_ms`, `h2d_ms`, `predict_ms`, `d2h_ms`, and `full_e2e_ms` are measured **within the same iteration** using `time.perf_counter_ns()` and explicit `cp.cuda.runtime.deviceSynchronize()` boundaries at H2D, GPU predict, and D2H. Because all stages are captured in one iteration, `preprocess_ms + h2d_ms + predict_ms + d2h_ms == full_e2e_ms` up to floating-point rounding.
+- Intermediate `deviceSynchronize()` calls and `perf_counter_ns()` reads add a small per-stage synchronization/timer overhead (typically sub-0.1 ms) compared to an unsplit loop; `gpu_compute` and `gpu_transfer_predict` primary `latency_ms` remain unsplit with syncs only at the outer measurement boundary.
+- When aggregating across `repeats` iterations, `median(A) + median(B)` can still differ slightly from `median(A + B)` because the median operator is non-additive; `analyze_phase1.py` therefore computes stage percentage shares per iteration before taking medians. H2D/D2H timings include per-call CuPy array allocation + copy.
+
+## Environment Setup
+Reproduce the GPU inference and benchmark environment from the repository root:
+```bash
+python3.12 -m venv .venv-gpu
+.venv-gpu/bin/python -m pip install -r requirements-gpu.txt
+```
 
 ## Usage
+`run_benchmark.py` and `worker.py` automatically resolve `DEFAULT_DELIVERIQ_DIR` to the `DeliverIQ` repository root (`../..`).
+
 ```bash
 cd research/deliveriq_bench
 PYTHON=../../.venv-gpu/bin/python
-# Note: when running from inside the consolidated repo, pass --deliveriq-dir ../..
 
 # Small validation run (batch sizes 1 and 128)
-$PYTHON run_benchmark.py --batch-sizes 1 128 --warmup 2 --repeats 5 --tag validate --deliveriq-dir ../..
+$PYTHON run_benchmark.py --batch-sizes 1 128 --warmup 2 --repeats 5 --tag validate
 
 # Full Phase 1 suite (default batch sizes: 1 32 128 512 1024 4096 8192)
-$PYTHON run_benchmark.py --warmup 5 --repeats 30 --tag phase1 --deliveriq-dir ../..
+$PYTHON run_benchmark.py --warmup 5 --repeats 30 --tag phase1
+```
+
+## Statistical Analysis & Figures
+Run `analysis/analyze_phase1.py` by passing the target `--run-id` from `results/`:
+```bash
+cd research/deliveriq_bench
+PYTHON=../../.venv-gpu/bin/python
+
+# Primary Phase 1 analysis
+$PYTHON analysis/analyze_phase1.py --run-id 20261223T142015Z_phase1_full
+
+# Small-batch crossover analysis
+$PYTHON analysis/analyze_phase1.py --run-id 20261223T171207Z_phase1_small_batch_crossover
 ```
 
 ## Outputs (`results/<run_id>/`)
