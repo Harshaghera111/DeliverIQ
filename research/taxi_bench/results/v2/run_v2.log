@@ -1,0 +1,246 @@
+=== Taxi v2 Benchmark Started: 2026-12-26T13:33:24Z ===
+=== Step 1: CPU vs GPU Prep + RF Training (7 sizes x 5 runs, untimed GPU warmup) ===
+[RUN] cpu n=100000 run=1 seed=42
+  -> OK prep=319.529ms train=2725.406ms MAE=3.2460 R2=0.7912
+[RUN] cpu n=100000 run=2 seed=1042
+  -> OK prep=314.58ms train=2891.034ms MAE=3.2633 R2=0.7739
+[RUN] cpu n=100000 run=3 seed=2042
+  -> OK prep=393.948ms train=2780.224ms MAE=3.2433 R2=0.8022
+[RUN] cpu n=100000 run=4 seed=3042
+  -> OK prep=351.005ms train=2816.577ms MAE=3.2979 R2=0.7988
+[RUN] cpu n=100000 run=5 seed=4042
+  -> OK prep=318.96ms train=2844.115ms MAE=3.2932 R2=0.7582
+[RUN] cpu n=250000 run=1 seed=42
+  -> OK prep=724.596ms train=8356.203ms MAE=3.2156 R2=0.8015
+[RUN] cpu n=250000 run=2 seed=1042
+  -> OK prep=683.383ms train=8357.169ms MAE=3.2225 R2=0.7881
+[RUN] cpu n=250000 run=3 seed=2042
+  -> OK prep=646.34ms train=8122.327ms MAE=3.2137 R2=0.7959
+[RUN] cpu n=250000 run=4 seed=3042
+  -> OK prep=798.829ms train=8237.848ms MAE=3.2225 R2=0.8094
+[RUN] cpu n=250000 run=5 seed=4042
+  -> OK prep=653.145ms train=8668.194ms MAE=3.2137 R2=0.7923
+[RUN] cpu n=500000 run=1 seed=42
+  -> OK prep=1541.35ms train=21452.572ms MAE=3.1882 R2=0.7982
+[RUN] cpu n=500000 run=2 seed=1042
+  -> OK prep=1431.306ms train=20304.434ms MAE=3.1706 R2=0.8118
+[RUN] cpu n=500000 run=3 seed=2042
+  -> OK prep=1314.058ms train=24948.445ms MAE=3.1931 R2=0.7934
+[RUN] cpu n=500000 run=4 seed=3042
+  -> OK prep=1662.462ms train=23825.411ms MAE=3.1856 R2=0.7913
+[RUN] cpu n=500000 run=5 seed=4042
+  -> OK prep=1376.383ms train=21560.011ms MAE=3.1703 R2=0.8021
+[RUN] cpu n=1000000 run=1 seed=42
+  -> OK prep=3072.188ms train=57459.54ms MAE=3.1661 R2=0.7934
+[RUN] cpu n=1000000 run=2 seed=1042
+  -> OK prep=3173.88ms train=56273.025ms MAE=3.1423 R2=0.8045
+[RUN] cpu n=1000000 run=3 seed=2042
+  -> OK prep=2919.536ms train=56998.66ms MAE=3.1406 R2=0.7957
+[RUN] cpu n=1000000 run=4 seed=3042
+  -> OK prep=2833.221ms train=57500.095ms MAE=3.1476 R2=0.8046
+[RUN] cpu n=1000000 run=5 seed=4042
+  -> OK prep=3121.538ms train=57601.992ms MAE=3.1295 R2=0.8063
+[RUN] cpu n=2000000 run=1 seed=42
+  -> OK prep=6267.839ms train=141293.402ms MAE=3.1212 R2=0.8054
+[RUN] cpu n=2000000 run=2 seed=1042
+  -> OK prep=5233.266ms train=132076.576ms MAE=3.1268 R2=0.8041
+[RUN] cpu n=2000000 run=3 seed=2042
+  -> OK prep=5448.656ms train=131836.311ms MAE=3.1420 R2=0.7926
+[RUN] cpu n=2000000 run=4 seed=3042
+  -> OK prep=5826.979ms train=132532.441ms MAE=3.1396 R2=0.8053
+[RUN] cpu n=2000000 run=5 seed=4042
+  -> OK prep=5442.879ms train=136281.201ms MAE=3.1346 R2=0.8002
+[RUN] cpu n=4000000 run=1 seed=42
+  -> OK prep=11132.514ms train=316649.014ms MAE=3.1202 R2=0.8054
+[RUN] cpu n=4000000 run=2 seed=1042
+  -> OK prep=11269.557ms train=348136.374ms MAE=3.1170 R2=0.8082
+[RUN] cpu n=4000000 run=3 seed=2042
+  -> OK prep=13829.094ms train=337050.357ms MAE=3.1157 R2=0.8049
+[RUN] cpu n=4000000 run=4 seed=3042
+  -> OK prep=12398.144ms train=354125.337ms MAE=3.1120 R2=0.8095
+[RUN] cpu n=4000000 run=5 seed=4042
+  -> OK prep=16115.553ms train=332842.762ms MAE=3.1179 R2=0.8031
+[RUN] cpu n=5776213 run=1 seed=42
+  -> OK prep=24997.901ms train=532875.759ms MAE=3.1165 R2=0.8041
+[RUN] cpu n=5776213 run=2 seed=1042
+  -> OK prep=18999.917ms train=489658.419ms MAE=3.1143 R2=0.8085
+[RUN] cpu n=5776213 run=3 seed=2042
+  -> OK prep=18156.657ms train=489823.964ms MAE=3.1134 R2=0.8055
+[RUN] cpu n=5776213 run=4 seed=3042
+  -> OK prep=16821.05ms train=499716.132ms MAE=3.1129 R2=0.8081
+[RUN] cpu n=5776213 run=5 seed=4042
+  -> OK prep=20038.571ms train=505789.787ms MAE=3.1180 R2=0.8093
+[RUN] gpu n=100000 run=1 seed=42
+  -> OK prep=933.322ms train=5712.468ms MAE=3.2575 R2=0.7885
+[RUN] gpu n=100000 run=2 seed=1042
+  -> OK prep=872.595ms train=5816.796ms MAE=3.2868 R2=0.7706
+[RUN] gpu n=100000 run=3 seed=2042
+  -> OK prep=920.361ms train=5493.37ms MAE=3.2406 R2=0.8010
+[RUN] gpu n=100000 run=4 seed=3042
+  -> OK prep=797.104ms train=5598.711ms MAE=3.3015 R2=0.7994
+[RUN] gpu n=100000 run=5 seed=4042
+  -> OK prep=829.189ms train=5618.063ms MAE=3.2983 R2=0.7587
+[RUN] gpu n=250000 run=1 seed=42
+  -> OK prep=838.562ms train=9850.699ms MAE=3.2371 R2=0.7978
+[RUN] gpu n=250000 run=2 seed=1042
+  -> OK prep=788.053ms train=9635.652ms MAE=3.2292 R2=0.7857
+[RUN] gpu n=250000 run=3 seed=2042
+  -> OK prep=771.87ms train=9992.0ms MAE=3.2315 R2=0.7907
+[RUN] gpu n=250000 run=4 seed=3042
+  -> OK prep=897.567ms train=9603.15ms MAE=3.2422 R2=0.8029
+[RUN] gpu n=250000 run=5 seed=4042
+  -> OK prep=800.592ms train=9614.814ms MAE=3.2412 R2=0.7884
+[RUN] gpu n=500000 run=1 seed=42
+  -> OK prep=970.595ms train=15242.975ms MAE=3.2111 R2=0.7939
+[RUN] gpu n=500000 run=2 seed=1042
+  -> OK prep=934.127ms train=15981.048ms MAE=3.1881 R2=0.8073
+[RUN] gpu n=500000 run=3 seed=2042
+  -> OK prep=863.401ms train=15498.121ms MAE=3.2165 R2=0.7893
+[RUN] gpu n=500000 run=4 seed=3042
+  -> OK prep=989.706ms train=15677.539ms MAE=3.2039 R2=0.7878
+[RUN] gpu n=500000 run=5 seed=4042
+  -> OK prep=985.195ms train=15276.826ms MAE=3.1844 R2=0.7981
+[RUN] gpu n=1000000 run=1 seed=42
+  -> OK prep=1052.172ms train=26754.485ms MAE=3.1841 R2=0.7893
+[RUN] gpu n=1000000 run=2 seed=1042
+  -> OK prep=1127.506ms train=26444.934ms MAE=3.1600 R2=0.8011
+[RUN] gpu n=1000000 run=3 seed=2042
+  -> OK prep=1024.343ms train=26326.694ms MAE=3.1680 R2=0.7906
+[RUN] gpu n=1000000 run=4 seed=3042
+  -> OK prep=1043.33ms train=26479.419ms MAE=3.1674 R2=0.8005
+[RUN] gpu n=1000000 run=5 seed=4042
+  -> OK prep=1034.764ms train=27070.26ms MAE=3.1474 R2=0.8015
+[RUN] gpu n=2000000 run=1 seed=42
+  -> OK prep=1223.579ms train=47635.685ms MAE=3.1485 R2=0.8006
+[RUN] gpu n=2000000 run=2 seed=1042
+  -> OK prep=1258.719ms train=49033.845ms MAE=3.1586 R2=0.7990
+[RUN] gpu n=2000000 run=3 seed=2042
+  -> OK prep=1192.6ms train=48990.17ms MAE=3.1669 R2=0.7888
+[RUN] gpu n=2000000 run=4 seed=3042
+  -> OK prep=1257.657ms train=48664.293ms MAE=3.1689 R2=0.7995
+[RUN] gpu n=2000000 run=5 seed=4042
+  -> OK prep=1268.945ms train=49127.271ms MAE=3.1532 R2=0.7968
+[RUN] gpu n=4000000 run=1 seed=42
+  -> OK prep=1305.255ms train=88636.269ms MAE=3.1449 R2=0.8008
+[RUN] gpu n=4000000 run=2 seed=1042
+  -> OK prep=1347.692ms train=91954.314ms MAE=3.1487 R2=0.8021
+[RUN] gpu n=4000000 run=3 seed=2042
+  -> OK prep=1293.776ms train=92238.151ms MAE=3.1494 R2=0.7989
+[RUN] gpu n=4000000 run=4 seed=3042
+  -> OK prep=1359.684ms train=91641.218ms MAE=3.1385 R2=0.8050
+[RUN] gpu n=4000000 run=5 seed=4042
+  -> OK prep=1437.444ms train=92037.1ms MAE=3.1451 R2=0.7978
+[RUN] gpu n=5776213 run=1 seed=42
+  -> OK prep=1425.825ms train=130845.436ms MAE=3.1420 R2=0.7998
+[RUN] gpu n=5776213 run=2 seed=1042
+  -> OK prep=1447.386ms train=130651.287ms MAE=3.1376 R2=0.8043
+[RUN] gpu n=5776213 run=3 seed=2042
+  -> OK prep=1409.735ms train=130545.894ms MAE=3.1428 R2=0.8003
+[RUN] gpu n=5776213 run=4 seed=3042
+  -> OK prep=1454.224ms train=130566.068ms MAE=3.1376 R2=0.8038
+[RUN] gpu n=5776213 run=5 seed=4042
+  -> OK prep=1413.572ms train=130758.165ms MAE=3.1535 R2=0.8030
+Saved: /home/harshagheralinux/deliveriq-workspace/DeliverIQ/research/taxi_bench/results/v2/prep_train/prep_train_v2_results.csv
+=== Step 2: 5-Session Inference Benchmark (500000 & 1000000, warmup=5, repeats=20) ===
+Suite ID: v2_taxi_phase2 | Sessions: 5
+
+=== Running session_01 (v2_taxi_phase2_session_01_seed42) | seed=42 | order_seed=542 ===
+Benchmark run: v2_taxi_phase2_session_01_seed42
+Modes: ['cpu_n1', 'cpu_nall', 'gpu_compute', 'gpu_transfer_predict', 'gpu_full_e2e']
+Batch sizes: [500000, 1000000] | Warmup: 5 | Repeats: 20 | Order seed: 542
+  -> [1/10] subprocess: mode=cpu_n1               batch_size=500000   median=11301.6823 ms | p95=13818.6083 ms | thr=44241 rows/s | max_err=0.00e+00
+  -> [2/10] subprocess: mode=gpu_full_e2e         batch_size=500000   median=469.1071 ms | p95=534.4313 ms | thr=1065855 rows/s | max_err=8.53e-14
+  -> [3/10] subprocess: mode=gpu_full_e2e         batch_size=1000000  median=1045.5513 ms | p95=1368.6710 ms | thr=956433 rows/s | max_err=1.14e-13
+  -> [4/10] subprocess: mode=cpu_nall             batch_size=1000000  median=3818.1590 ms | p95=3931.7807 ms | thr=261906 rows/s | max_err=4.26e-14
+  -> [5/10] subprocess: mode=cpu_n1               batch_size=1000000  median=22351.5155 ms | p95=23181.2598 ms | thr=44740 rows/s | max_err=0.00e+00
+  -> [6/10] subprocess: mode=gpu_transfer_predict batch_size=1000000  median=117.1289 ms | p95=128.4117 ms | thr=8537604 rows/s | max_err=1.14e-13
+  -> [7/10] subprocess: mode=gpu_transfer_predict batch_size=500000   median=60.8269 ms | p95=62.3057 ms | thr=8220042 rows/s | max_err=8.53e-14
+  -> [8/10] subprocess: mode=gpu_compute          batch_size=500000   median=46.9779 ms | p95=48.6007 ms | thr=10643299 rows/s | max_err=8.53e-14
+  -> [9/10] subprocess: mode=cpu_nall             batch_size=500000   median=2088.2965 ms | p95=2248.8991 ms | thr=239430 rows/s | max_err=4.26e-14
+  -> [10/10] subprocess: mode=gpu_compute          batch_size=1000000  median=95.3604 ms | p95=109.1158 ms | thr=10486534 rows/s | max_err=9.95e-14
+
+Saved:
+  - /home/harshagheralinux/deliveriq-workspace/DeliverIQ/research/taxi_bench/results/v2/inference/v2_taxi_phase2_session_01_seed42/raw_measurements.csv
+  - /home/harshagheralinux/deliveriq-workspace/DeliverIQ/research/taxi_bench/results/v2/inference/v2_taxi_phase2_session_01_seed42/summary.csv
+  - /home/harshagheralinux/deliveriq-workspace/DeliverIQ/research/taxi_bench/results/v2/inference/v2_taxi_phase2_session_01_seed42/run_metadata.json
+
+=== Running session_02 (v2_taxi_phase2_session_02_seed1042) | seed=1042 | order_seed=1542 ===
+Benchmark run: v2_taxi_phase2_session_02_seed1042
+Modes: ['cpu_n1', 'cpu_nall', 'gpu_compute', 'gpu_transfer_predict', 'gpu_full_e2e']
+Batch sizes: [500000, 1000000] | Warmup: 5 | Repeats: 20 | Order seed: 1542
+  -> [1/10] subprocess: mode=gpu_full_e2e         batch_size=500000   median=497.6690 ms | p95=587.6213 ms | thr=1004684 rows/s | max_err=8.53e-14
+  -> [2/10] subprocess: mode=gpu_compute          batch_size=500000   median=46.7582 ms | p95=48.3363 ms | thr=10693322 rows/s | max_err=8.53e-14
+  -> [3/10] subprocess: mode=gpu_transfer_predict batch_size=1000000  median=116.7280 ms | p95=122.4174 ms | thr=8566925 rows/s | max_err=9.95e-14
+  -> [4/10] subprocess: mode=cpu_nall             batch_size=1000000  median=4271.3358 ms | p95=4803.8898 ms | thr=234119 rows/s | max_err=4.26e-14
+  -> [5/10] subprocess: mode=cpu_n1               batch_size=500000   median=13332.9249 ms | p95=15572.8604 ms | thr=37501 rows/s | max_err=0.00e+00
+  -> [6/10] subprocess: mode=cpu_nall             batch_size=500000   median=2575.9770 ms | p95=2897.6439 ms | thr=194101 rows/s | max_err=4.26e-14
+  -> [7/10] subprocess: mode=gpu_compute          batch_size=1000000  median=94.0370 ms | p95=94.7269 ms | thr=10634107 rows/s | max_err=8.53e-14
+  -> [8/10] subprocess: mode=gpu_full_e2e         batch_size=1000000  median=1302.6899 ms | p95=1501.4465 ms | thr=767642 rows/s | max_err=8.53e-14
+  -> [9/10] subprocess: mode=gpu_transfer_predict batch_size=500000   median=57.0931 ms | p95=58.4648 ms | thr=8757624 rows/s | max_err=9.95e-14
+  -> [10/10] subprocess: mode=cpu_n1               batch_size=1000000  median=32463.1866 ms | p95=37862.1774 ms | thr=30804 rows/s | max_err=0.00e+00
+
+Saved:
+  - /home/harshagheralinux/deliveriq-workspace/DeliverIQ/research/taxi_bench/results/v2/inference/v2_taxi_phase2_session_02_seed1042/raw_measurements.csv
+  - /home/harshagheralinux/deliveriq-workspace/DeliverIQ/research/taxi_bench/results/v2/inference/v2_taxi_phase2_session_02_seed1042/summary.csv
+  - /home/harshagheralinux/deliveriq-workspace/DeliverIQ/research/taxi_bench/results/v2/inference/v2_taxi_phase2_session_02_seed1042/run_metadata.json
+
+=== Running session_03 (v2_taxi_phase2_session_03_seed2042) | seed=2042 | order_seed=2542 ===
+Benchmark run: v2_taxi_phase2_session_03_seed2042
+Modes: ['cpu_n1', 'cpu_nall', 'gpu_compute', 'gpu_transfer_predict', 'gpu_full_e2e']
+Batch sizes: [500000, 1000000] | Warmup: 5 | Repeats: 20 | Order seed: 2542
+  -> [1/10] subprocess: mode=gpu_compute          batch_size=1000000  median=94.0379 ms | p95=94.7780 ms | thr=10634010 rows/s | max_err=9.95e-14
+  -> [2/10] subprocess: mode=cpu_n1               batch_size=1000000  median=35061.8692 ms | p95=38017.1300 ms | thr=28521 rows/s | max_err=0.00e+00
+  -> [3/10] subprocess: mode=cpu_nall             batch_size=1000000  median=4307.7000 ms | p95=5228.8761 ms | thr=232142 rows/s | max_err=4.26e-14
+  -> [4/10] subprocess: mode=gpu_transfer_predict batch_size=1000000  median=125.2966 ms | p95=127.9464 ms | thr=7981061 rows/s | max_err=9.95e-14
+  -> [5/10] subprocess: mode=gpu_transfer_predict batch_size=500000   median=59.8514 ms | p95=71.3318 ms | thr=8354029 rows/s | max_err=9.95e-14
+  -> [6/10] subprocess: mode=cpu_n1               batch_size=500000   median=11500.7522 ms | p95=11909.3964 ms | thr=43475 rows/s | max_err=0.00e+00
+  -> [7/10] subprocess: mode=gpu_full_e2e         batch_size=500000   median=467.6041 ms | p95=515.6916 ms | thr=1069281 rows/s | max_err=9.95e-14
+  -> [8/10] subprocess: mode=gpu_compute          batch_size=500000   median=47.0711 ms | p95=47.8075 ms | thr=10622223 rows/s | max_err=9.95e-14
+  -> [9/10] subprocess: mode=gpu_full_e2e         batch_size=1000000  median=1071.6906 ms | p95=1230.4228 ms | thr=933105 rows/s | max_err=9.95e-14
+  -> [10/10] subprocess: mode=cpu_nall             batch_size=500000   median=1943.2378 ms | p95=2032.5934 ms | thr=257303 rows/s | max_err=4.26e-14
+
+Saved:
+  - /home/harshagheralinux/deliveriq-workspace/DeliverIQ/research/taxi_bench/results/v2/inference/v2_taxi_phase2_session_03_seed2042/raw_measurements.csv
+  - /home/harshagheralinux/deliveriq-workspace/DeliverIQ/research/taxi_bench/results/v2/inference/v2_taxi_phase2_session_03_seed2042/summary.csv
+  - /home/harshagheralinux/deliveriq-workspace/DeliverIQ/research/taxi_bench/results/v2/inference/v2_taxi_phase2_session_03_seed2042/run_metadata.json
+
+=== Running session_04 (v2_taxi_phase2_session_04_seed3042) | seed=3042 | order_seed=3542 ===
+Benchmark run: v2_taxi_phase2_session_04_seed3042
+Modes: ['cpu_n1', 'cpu_nall', 'gpu_compute', 'gpu_transfer_predict', 'gpu_full_e2e']
+Batch sizes: [500000, 1000000] | Warmup: 5 | Repeats: 20 | Order seed: 3542
+  -> [1/10] subprocess: mode=cpu_n1               batch_size=1000000  median=22852.8006 ms | p95=23284.5231 ms | thr=43758 rows/s | max_err=0.00e+00
+  -> [2/10] subprocess: mode=cpu_nall             batch_size=1000000  median=3803.3058 ms | p95=3954.0604 ms | thr=262929 rows/s | max_err=3.55e-14
+  -> [3/10] subprocess: mode=cpu_nall             batch_size=500000   median=1923.6403 ms | p95=2209.3992 ms | thr=259924 rows/s | max_err=4.26e-14
+  -> [4/10] subprocess: mode=gpu_compute          batch_size=500000   median=47.2246 ms | p95=47.6451 ms | thr=10587707 rows/s | max_err=9.95e-14
+  -> [5/10] subprocess: mode=gpu_full_e2e         batch_size=500000   median=463.2313 ms | p95=487.1029 ms | thr=1079374 rows/s | max_err=9.95e-14
+  -> [6/10] subprocess: mode=gpu_transfer_predict batch_size=500000   median=57.8468 ms | p95=60.5151 ms | thr=8643528 rows/s | max_err=9.95e-14
+  -> [7/10] subprocess: mode=gpu_compute          batch_size=1000000  median=93.6575 ms | p95=95.8446 ms | thr=10677200 rows/s | max_err=9.95e-14
+  -> [8/10] subprocess: mode=gpu_transfer_predict batch_size=1000000  median=112.7554 ms | p95=130.3454 ms | thr=8868756 rows/s | max_err=9.95e-14
+  -> [9/10] subprocess: mode=gpu_full_e2e         batch_size=1000000  median=1182.6111 ms | p95=1465.5016 ms | thr=845587 rows/s | max_err=9.95e-14
+  -> [10/10] subprocess: mode=cpu_n1               batch_size=500000   median=11752.8126 ms | p95=13760.5642 ms | thr=42543 rows/s | max_err=0.00e+00
+
+Saved:
+  - /home/harshagheralinux/deliveriq-workspace/DeliverIQ/research/taxi_bench/results/v2/inference/v2_taxi_phase2_session_04_seed3042/raw_measurements.csv
+  - /home/harshagheralinux/deliveriq-workspace/DeliverIQ/research/taxi_bench/results/v2/inference/v2_taxi_phase2_session_04_seed3042/summary.csv
+  - /home/harshagheralinux/deliveriq-workspace/DeliverIQ/research/taxi_bench/results/v2/inference/v2_taxi_phase2_session_04_seed3042/run_metadata.json
+
+=== Running session_05 (v2_taxi_phase2_session_05_seed4042) | seed=4042 | order_seed=4542 ===
+Benchmark run: v2_taxi_phase2_session_05_seed4042
+Modes: ['cpu_n1', 'cpu_nall', 'gpu_compute', 'gpu_transfer_predict', 'gpu_full_e2e']
+Batch sizes: [500000, 1000000] | Warmup: 5 | Repeats: 20 | Order seed: 4542
+  -> [1/10] subprocess: mode=gpu_compute          batch_size=1000000  median=93.5665 ms | p95=94.6637 ms | thr=10687591 rows/s | max_err=9.95e-14
+  -> [2/10] subprocess: mode=cpu_n1               batch_size=500000   median=11132.4647 ms | p95=11247.1236 ms | thr=44914 rows/s | max_err=0.00e+00
+  -> [3/10] subprocess: mode=gpu_compute          batch_size=500000   median=45.9639 ms | p95=51.3649 ms | thr=10878111 rows/s | max_err=7.11e-14
+  -> [4/10] subprocess: mode=cpu_nall             batch_size=500000   median=1884.1412 ms | p95=2030.6932 ms | thr=265373 rows/s | max_err=4.26e-14
+  -> [5/10] subprocess: mode=gpu_transfer_predict batch_size=1000000  median=113.3455 ms | p95=126.5601 ms | thr=8822584 rows/s | max_err=9.95e-14
+  -> [6/10] subprocess: mode=cpu_n1               batch_size=1000000  median=22438.7519 ms | p95=22695.3207 ms | thr=44566 rows/s | max_err=0.00e+00
+  -> [7/10] subprocess: mode=gpu_transfer_predict batch_size=500000   median=58.8474 ms | p95=71.3948 ms | thr=8496546 rows/s | max_err=8.53e-14
+  -> [8/10] subprocess: mode=gpu_full_e2e         batch_size=1000000  median=1114.0147 ms | p95=1307.5675 ms | thr=897654 rows/s | max_err=9.95e-14
+  -> [9/10] subprocess: mode=cpu_nall             batch_size=1000000  median=3785.7656 ms | p95=3865.7050 ms | thr=264147 rows/s | max_err=4.26e-14
+  -> [10/10] subprocess: mode=gpu_full_e2e         batch_size=500000   median=452.2025 ms | p95=487.6624 ms | thr=1105699 rows/s | max_err=8.53e-14
+
+Saved:
+  - /home/harshagheralinux/deliveriq-workspace/DeliverIQ/research/taxi_bench/results/v2/inference/v2_taxi_phase2_session_05_seed4042/raw_measurements.csv
+  - /home/harshagheralinux/deliveriq-workspace/DeliverIQ/research/taxi_bench/results/v2/inference/v2_taxi_phase2_session_05_seed4042/summary.csv
+  - /home/harshagheralinux/deliveriq-workspace/DeliverIQ/research/taxi_bench/results/v2/inference/v2_taxi_phase2_session_05_seed4042/run_metadata.json
+=== Taxi v2 Benchmark Finished: 2026-12-26T19:35:44Z ===
